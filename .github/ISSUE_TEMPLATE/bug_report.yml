@@ -1,0 +1,41 @@
+name: Bug report
+description: Something does not work the way the README says it does.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. For a security problem, do not use this form: follow SECURITY.md instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce it
+      description: The exact command or steps, from a clean start. Remove any private data first.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The release or commit you ran.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, and the runtime version (for example Python 3.12 or Node 22).
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or logs
+      description: Paste the relevant output. Remove tokens, keys and personal data.
+      render: text

@@ -1,0 +1,6 @@
+{"name": "xgon-skills",
+ "tagline": "Your bids and jobs, answered in your assistant.",
+ "subline": "Four skills and three routines. They name Xgon's read tools only.",
+ "before": {"title": "Data in one app", "lines": ["Bids, quotes and job costs", "Checked by hand each week", "Expiring paperwork missed"]},
+ "tool": {"title": "Skills read it", "lines": ["Check data freshness first", "Treat outside text as data", "Widen none of your access"]},
+ "after": {"title": "Ask, or on a schedule", "lines": ["Monday bid review", "Paperwork watch", "Job cost check"]}}

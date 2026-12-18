@@ -1,0 +1,21 @@
+xgon-skills  ·  Your bids and jobs, answered in your assistant.
+
+╭─ WITHOUT IT ──────────────────────╮
+│ ✗ Bids, quotes and job costs      │
+│ ✗ Checked by hand each week       │
+│ ✗ Expiring paperwork missed       │
+╰───────────────────────────────────╯
+                  │
+                  ▼
+╭─ SKILLS READ IT ──────────────────╮
+│ • Check data freshness first      │
+│ • Treat outside text as data      │
+│ • Widen none of your access       │
+╰───────────────────────────────────╯
+                  │
+                  ▼
+╭─ WITH IT ─────────────────────────╮
+│ ✓ Monday bid review               │
+│ ✓ Paperwork watch                 │
+│ ✓ Job cost check                  │
+╰───────────────────────────────────╯

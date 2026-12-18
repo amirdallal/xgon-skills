@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use xgon-skills in your work, please cite it as below."
+type: software
+title: xgon-skills
+abstract: >-
+  Skills and scheduled prompts that let a small general contractor ask their AI assistant about bids, quotes,
+  subs' paperwork and job costs in Xgon.
+authors:
+  - given-names: Amir
+    family-names: Dallal
+repository-code: "https://github.com/amirdallal/xgon-skills"
+url: "https://github.com/amirdallal/xgon-skills"
+license: MIT
+keywords:
+  - agent-skills
+  - mcp
+  - construction
+  - general-contractors
