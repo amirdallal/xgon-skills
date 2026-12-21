@@ -18,7 +18,7 @@ paperwork and job costs in Xgon.
 
 ## See it work
 
-One real run of `monday-bid-review`, on Friday 18 December 2026, in Xgon's demo company, Sill & Gable Builders.
+One real run of `monday-bid-review`, on Monday 21 December 2026, in Xgon's demo company, Sill & Gable Builders.
 The company, its clients, subs and bids are invented. After `me`, which checks the company, the assistant called
 Xgon's read tools in the skill's order. Each tool's answers are cut to one line here; the review below them is
 the assistant's, word for word, wrapped to 62 characters. Dates are UTC.
@@ -28,52 +28,54 @@ the assistant's, word for word, wrapped to 62 characters. Dates are UTC.
 
 status       monthly import: ok, last came in 5 December
              books, file storage, email in: not connected
-bids.list    due before 1 January -> 4 bids
+bids.list    due before 4 January -> 4 bids
 bids.get     4 bids -> scope items, unclear items, quotes
 bids.scope   4 bids, every item -> its trade, what is unclear
 quotes.list  4 bids -> 10 quotes, each with its sub and expiry
 
-Due this week (by 25 December)
-- Osei kitchen remodel (Ravi and Thea Osei), due 20 Dec,
+Due this week (by 27 December)
+- Osei kitchen remodel (Ravi and Thea Osei), due 24 Dec,
   draft. Unclear, 2 of 4 items: the backsplash height (18 in
   or full height?), and whether the 50 A induction range
   needs a panel upgrade. No electrical quote. Fennel Creek
-  Plumbing's quote expires 20 Dec, before the bid is due.
+  Plumbing's quote expires at 01:00 on 24 Dec, before the bid
+  is due.
 - Brennick hall bath, tub to shower (Coralie Brennick), due
-  22 Dec, scope approved. Nothing unclear; plumbing and tile
+  26 Dec, scope approved. Nothing unclear; plumbing and tile
   are quoted.
 
-Due next week (by 1 January)
+Due next week (by 3 January)
 - Lindqvist primary suite addition (Anselm Lindqvist), due
-  27 Dec, draft. Unclear, 1 of 3 items: the roof tie-in has
+  31 Dec, draft. Unclear, 1 of 3 items: the roof tie-in has
   two layers of shingles; tear-off or not? No roofing quote.
-- Kettering kitchen refresh (Maren Kettering), due 29 Dec,
+- Kettering kitchen refresh (Maren Kettering), due 2 Jan,
   scope approved. Nothing unclear. Slatehouse Counters'
-  quote expires at 01:00 on 29 Dec, before the bid is due.
+  quote expires at 01:00 on 2 Jan, before the bid is due.
 
 To chase
 - An electrician: no quote yet for the Osei range circuit.
 - A roofer: no quote yet for the Lindqvist roof tie-in.
-- Fennel Creek Plumbing: extend the Osei quote past 20 Dec.
-- Slatehouse Counters: extend the Kettering quote past
-  29 Dec.
+- Fennel Creek Plumbing: extend the Osei quote past 24 Dec.
+- Slatehouse Counters: extend the Kettering quote past 2 Jan.
 - Glasswing Tile: its Osei quote prices an 18 in backsplash,
   and the height is still unclear.
 
 Data as of: the monthly import last came in on 5 December.
 Bids, scope and quotes are kept in Xgon itself and were read
-at 18:04 UTC on 18 December.
+at 20:59 UTC on 21 December.
 ```
 
 Notes on the run:
-- It was on a Friday, so "this week" means the next seven days. "By 1 January" should say 31 December: the list
-  asked for bids due before 1 January.
+- It was on a Monday, so "this week" runs to Sunday 27 December and "next week" to Sunday 3 January: the list
+  asked for bids due before 4 January.
 - The skill asks `bids.scope` for unclear items only. The run read every item, because finding a trade with no
   quote needs the whole scope.
 - Xgon gives a trade for each scope item but not for each quote, so "No electrical quote" and "No roofing quote"
   come from matching each quote's sub and text to the scope. The Glasswing Tile line is the assistant's own, from
   reading that quote's text against the unclear backsplash.
-- Fennel Creek's quote runs out at 01:00 UTC on 20 December; the Osei bid is due at 22:00 that day.
+- Fennel Creek's quote runs out at 01:00 UTC on 24 December; the Osei bid is due at 22:00 that day.
+- `bids.get` counts one expiring quote on the Osei bid and none on the Kettering bid. The Slatehouse line comes
+  from comparing that quote's expiry, 01:00 UTC on 2 January, with the bid's due time, 22:00 that day.
 - The review uses no outside connection. The import date is there because the skill always reports it.
 
 ## Quick start
@@ -241,7 +243,7 @@ the setup path against Xgon's code on 14 December 2026.
 [tests/test_install.py](tests/test_install.py) checks the frontmatter, the relative links, the tool names, the
 freshness-first step, rules 2 and 3, the README's tables and the picture's lines, and runs the real `skills`
 installer from a clean folder. An assistant made the run in [See it work](#see-it-work)
-once, on 18 December 2026; no test runs a skill against Xgon.
+once, on 21 December 2026; no test runs a skill against Xgon.
 
 ## Contributing, security, licence, citation
 
