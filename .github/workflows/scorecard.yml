@@ -1,0 +1,42 @@
+# Copy to .github/workflows/scorecard.yml. OpenSSF Scorecard: scores the repo's security practices and puts the
+# findings in the Security tab (code scanning). Adopt it after the visibility flip: on a private repo without GitHub
+# Advanced Security the SARIF upload is refused.
+#
+# publish_results stays false until the owner decides to publish to the public Scorecard API (it replaces the weekly
+# public scan and enables the badge). To turn it on: set it true AND add `id-token: write` to the job permissions.
+# Accepted: the SHA pin fixes the action's code, but that code runs the image ghcr.io/ossf/scorecard-action:v2.6.0 by
+# tag (upstream's design). The job can only read the repo and write code-scanning results.
+# Branch-Protection scores low with the default token; use rulesets, never an admin token to raise the score.
+name: scorecard
+
+on:
+  branch_protection_rule:
+  schedule:
+    - cron: "15 14 * * 0"
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write # upload the SARIF to the Security tab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: false
+
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        if: hashFiles('results.sarif') != ''
+        with:
+          sarif_file: results.sarif
