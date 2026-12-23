@@ -257,5 +257,6 @@ once, on 21 December 2026; no test runs a skill against Xgon.
 Part of [Amir Dallal's open-source work](https://github.com/amirdallal). Also:
 [checked-skills](https://github.com/amirdallal/checked-skills) ·
 [chipcall](https://github.com/amirdallal/chipcall) ·
+[scar-checks](https://github.com/amirdallal/scar-checks) ·
 [takeout-receipt](https://github.com/amirdallal/takeout-receipt) ·
 [webmcp-parity](https://github.com/amirdallal/webmcp-parity)
