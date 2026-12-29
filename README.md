@@ -88,10 +88,13 @@ if you tick it, and what it can never do. It takes a few minutes, on every plan.
 or later), from the project folder where you use your assistant:
 
 ```bash
-npx skills add amirdallal/xgon-skills --skill '*' -a claude-code
+npx skills add amirdallal/xgon-skills --skill "*" -a claude-code
 ```
 
-(Tested with `skills` 1.11.0. In Windows `cmd.exe`, write `"*"` instead of `'*'`.) You should see `Installed 4 skills`, and four folders under `.claude/skills/`: `job-cost-check`,
+Before it installs, it shows ratings from outside security scanners. They flag these skills, so the last question is set
+to No and Enter cancels: read the findings, then choose Yes if you accept them.
+
+You should then see `Installed 4 skills`, and four folders under `.claude/skills/`: `job-cost-check`,
 `monday-bid-review`, `paperwork-watch` and `xgon-status-first`. Add `-g` to install them for every project instead.
 For another assistant, change `-a claude-code` to its name from the installer's
 [list of agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md), or copy the `skills/` folders to
@@ -156,7 +159,8 @@ Shortened: the installer prints each description in full.
 npx skills add amirdallal/xgon-skills --skill paperwork-watch --skill xgon-status-first -a claude-code
 ```
 
-Every skill opens by following `xgon-status-first`, so install that one with any skill you pick.
+Every skill opens by following `xgon-status-first`, so install that one with any skill you pick. The scanner question
+from the Quick start comes up here too.
 
 ### Run a review every Monday
 
@@ -166,7 +170,11 @@ week**, **To chase**, and a closing **Data as of** line.
 
 ### Check the repo yourself
 
+In a copy of this repo (if your system has no `python`, type `python3`):
+
 ```bash
+git clone https://github.com/amirdallal/xgon-skills
+cd xgon-skills
 python -m unittest discover -s tests
 ```
 
