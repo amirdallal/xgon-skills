@@ -80,7 +80,7 @@ Notes on the run:
 
 ## Quick start
 
-You need an Xgon account.
+You need an Xgon account: see [xgon.ai](https://xgon.ai).
 
 **1. Connect Xgon to your assistant.** In Xgon, open **Settings → Connections → Use Xgon in your assistant**. The
 page shows your address, the three steps for your assistant, and exactly what it can read, what it can change only
