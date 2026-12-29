@@ -6,7 +6,8 @@ Thank you for wanting to help. Issues and pull requests are welcome.
 
 - For anything larger than a small fix, open an issue first so we can agree on the approach.
 - Keep a pull request to one change. Small pull requests are reviewed faster.
-- Run the checks in the README's Quick start, and the project tests, before you open the pull request.
+- Run the tests, as shown in the README under [Check the repo yourself](README.md#check-the-repo-yourself), before you
+  open the pull request.
 
 ## AI-assisted contributions
 

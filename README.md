@@ -80,25 +80,30 @@ Notes on the run:
 
 ## Quick start
 
+You need an Xgon account: see [xgon.ai](https://xgon.ai).
+
 **1. Connect Xgon to your assistant.** In Xgon, open **Settings → Connections → Use Xgon in your assistant**. The
 page shows your address, the three steps for your assistant, and exactly what it can read, what it can change only
 if you tick it, and what it can never do. It takes a few minutes, on every plan.
 
-**2. Install the skills** with the open [`skills`](https://github.com/vercel-labs/skills) installer (Node.js 22.20
-or later), from the project folder where you use your assistant:
+**2. Install the skills** with the open [`skills`](https://github.com/vercel-labs/skills) installer (it needs
+Node.js 22.20 or later, and Git), from the project folder where you use your assistant:
 
 ```bash
 npx skills add amirdallal/xgon-skills --skill "*" -a claude-code
 ```
 
-Before it installs, it shows ratings from outside security scanners. They flag these skills, so the last question is set
-to No and Enter cancels: read the findings, then choose Yes if you accept them.
+Before it installs, it shows ratings from outside security scanners. They flag these skills, so the question under
+the ratings is set to No and Enter cancels: read the findings, then choose Yes if you accept them.
 
 You should then see `Installed 4 skills`, and four folders under `.claude/skills/`: `job-cost-check`,
 `monday-bid-review`, `paperwork-watch` and `xgon-status-first`. Add `-g` to install them for every project instead.
 For another assistant, change `-a claude-code` to its name from the installer's
 [list of agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md), or copy the `skills/` folders to
 wherever your assistant reads skills from.
+
+At the end, the installer may offer one more skill, `find-skills`. That question is set to Yes: choose No, you don't
+need it here. Yes can end in a red error, but the Xgon skills are installed either way.
 
 **3. Ask.** "Run my Monday bid review." The assistant checks how fresh your Xgon data is, then answers.
 
@@ -179,16 +184,17 @@ python -m unittest discover -s tests
 ```
 
 ```text
-.............
+................
 ----------------------------------------------------------------------
-Ran 13 tests in 5.806s
+Ran 16 tests in 6.028s
 
 OK
 ```
 
 The tests check every skill's frontmatter, every relative link, every skill a file names, that the skills and
-routines name only Xgon's eight read tools, and that the tables below match the files; then they install all four
-skills with the `skills` installer into an empty temporary folder. Set `SKIP_CLI_TEST=1` to run them without Node.js.
+routines name only Xgon's eight read tools, that the tables below match the files, and that the Quick start says what
+you need; then they install all four skills with the `skills` installer into an empty temporary folder. That install
+test needs Node.js 22.20 or later: with an older one, set `SKIP_CLI_TEST=1` to skip it.
 
 ## The skills
 
@@ -250,7 +256,8 @@ the setup path against Xgon's code on 14 December 2026.
 
 [tests/test_install.py](tests/test_install.py) checks the frontmatter, the relative links, the tool names, the
 freshness-first step, rules 2 and 3, the README's tables and the picture's lines, and runs the real `skills`
-installer from a clean folder. An assistant made the run in [See it work](#see-it-work)
+installer from a clean folder. [tests/test_readme_steps.py](tests/test_readme_steps.py) checks the Quick start's
+wording and the links to headings. An assistant made the run in [See it work](#see-it-work)
 once, on 21 December 2026; no test runs a skill against Xgon.
 
 ## Contributing, security, licence, citation
